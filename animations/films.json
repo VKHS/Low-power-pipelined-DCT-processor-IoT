@@ -13,5 +13,29 @@
  },
  "04_photograph": {
   "seconds": 9
+ },
+ "05_graph_to_pipeline": {
+  "seconds": 27,
+  "source_sha256": "239306964e8067fc2a7fdf1037811337d64d6baeaf7db7a9ac6a024bc016834a"
+ },
+ "06_clockwork": {
+  "seconds": 11,
+  "source_sha256": "875c9a5856e31bd1718e0faa8835a7638f4df0fd9fd0aee9f81ac3e7de6fb90e"
+ },
+ "07_one_adder_pair": {
+  "seconds": 13,
+  "source_sha256": "c5ecfc1b8ecad2b31c4d0a23ef6f93518febf08de6de651064bdbed00b062b1d"
+ },
+ "08_one_rotation_unit": {
+  "seconds": 13,
+  "source_sha256": "fd4b3746eb70a82bb9529db91aa4a7aa1eff84ac8ff80d5b3d2ff7baea25f3e2"
+ },
+ "09_safe_scaling": {
+  "seconds": 12,
+  "source_sha256": "e6a2e708068106be2d3d132af75694ec4c37f2ff6456d418a79fb71a60e5a52c"
+ },
+ "10_ten_of_64": {
+  "seconds": 14,
+  "source_sha256": "dabe7c6bdc647cd84b479d18698b47aaad5d7c3c3ffbdf39987b0363d0fb30f4"
  }
 }

@@ -32,6 +32,8 @@ carry it, and the scan records it (`overflow.stage5_internal_fill` in the build 
 
 ## 2. Rounding rules
 
+![Safe scaling, bit by bit](../animations/09_safe_scaling.gif)
+
 | Where | Rule | Hardware |
 |---|---|---|
 | safe scaling ÷2 (stages 2, 3; input at W = 8; column-core input) | von Neumann: `(z ≫ 1) | (z & 1)`, i.e. round half to odd for one bit | wiring and one OR gate |
@@ -43,6 +45,8 @@ exact fractions. The results page and `pdct.evidence.controls` replace each rule
 (truncation, half up) and show that the golden vectors notice.
 
 ## 3. Flow graph
+
+![From Loeffler's graph to the pipeline](../animations/05_graph_to_pipeline.gif)
 
 The modified Loeffler graph of Fig. 3 of the paper, with the pairing that the in-order stream
 gives (`python/pdct/flowgraph.py`, drawn in `figures/signal_flow_graph.png`):
@@ -62,6 +66,8 @@ move behind the butterflies at the price of the √2/2 on x″4 and x″7; the d
 `flowgraph.py` carries the derivation.
 
 ## 4. Schedule of the 8-point pipeline (Fig. 5)
+
+![Stage 2 in slow motion: one adder pair and its four registers](../animations/07_one_adder_pair.gif)
 
 Every stage has a 3-bit controller; stage s works on phase `(t − OFFSET[s]) mod 8` of the
 enabled-clock count t, with `OFFSET = {1: 0, 2: 3, 3: 8, 4: 11}`. All registers and controllers
@@ -121,6 +127,8 @@ product of the Gaussian rotation before the scale-down; `pdct.analysis.register_
 every register for any W and both constant sets.
 
 ## 6. Rotation unit and constants
+
+![A rotation as a chain of shifted copies of the vector](../animations/08_one_rotation_unit.gif)
 
 One datapath serves COR.1, COR.2 and COR.3: the scale-up `U_k` (RSU, exact, G guard bits),
 the Gaussian-integer rotation `R = a_k P − b_k Q, I = b_k P + a_k Q` (shift-add), the scale-down

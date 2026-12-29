@@ -18,7 +18,7 @@ make prog       # load it into the board
 
 `make bitsim` turns the bitstream back into Verilog with `icebox_vlog` and simulates that, so what is
 tested is what the FPGA would be configured with. The bitstream has not been run on a physical board
-yet: if you do, please [tell us what the LED said](https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/issues/new?template=board.yml).
+yet: if you do, please [tell us what the LED said](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT/issues/new?template=board.yml).
 
 Another board needs a clock, two LEDs and a UART pin: change `icebreaker.pcf` and the parameter
 `CLK_HZ` of `top.v`. Reports and pin files for other boards are welcome.

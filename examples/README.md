@@ -9,7 +9,7 @@
 | tests written in Python | [`cocotb/`](cocotb): the Verilog against the bit-accurate model, with random stalls |
 | a dependency of a FuseSoC project | `vkhs:dsp:pdct`, see below |
 | C++ for Vitis HLS | [`hls/`](../hls) |
-| the arithmetic without hardware | `pip install "git+https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications.git#subdirectory=python"`, or the [ONNX graphs](../models) |
+| the arithmetic without hardware | `pip install "git+https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT.git#subdirectory=python"`, or the [ONNX graphs](../models) |
 
 ## AXI4-Stream
 
@@ -40,7 +40,7 @@ pdct_axis #(
 ## FuseSoC
 
 ```bash
-fusesoc library add pdct https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications
+fusesoc library add pdct https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT
 fusesoc run --target=sim vkhs:dsp:pdct          # self-test in Icarus Verilog
 fusesoc run --target=lint vkhs:dsp:pdct --TWOD 1 --W 16
 fusesoc run --target=icebreaker vkhs:dsp:pdct   # bitstream

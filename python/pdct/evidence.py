@@ -564,7 +564,7 @@ def claims(d: dict) -> list[dict]:
 def collect(root: Path = ROOT, log=lambda s: None) -> dict:
     d: dict = {"schema": SCHEMA}
     d["meta"] = {"citation": CITATION,
-                 "repository": "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications",
+                 "repository": "https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT",
                  "source": source_digest(root), "environment": environment(),
                  "commands": {"rebuild": "python3 scripts/make_artifact.py", "verify": "python3 scripts/make_artifact.py --check",
                               "node": "node artifact/tests/selfcheck.js artifact/index.html"}}

@@ -132,6 +132,7 @@ def main() -> None:
       f"with the fine constants {err(follow([FR], Config(w=12, mode='fine'))):.6f}.\n")
 
     p("## 5. How busy the units are\n")
+    p("![The pipeline as clockwork: every wheel has one seat per register](../animations/06_clockwork.gif)\n")
     rows = [(f"adder pair of stage {s}", f"{len(BUTTERFLY[s])} of 8 clocks", ", ".join(f"{(ph + o) % 8}" for ph, o in sorted(((ph, {1: 0, 2: 3, 3: 8}[s]) for ph in BUTTERFLY[s]), key=lambda e: (e[0] + e[1]) % 8)))
             for s in (1, 2, 3)]
     rows += [("rotation unit of Fig. 5 (complex)", "3 of 8 clocks", "0, 2, 7"), ("rotation unit of the compact architecture (one real output per clock)", "8 of 8 clocks", "all")]

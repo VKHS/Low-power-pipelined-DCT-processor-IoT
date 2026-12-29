@@ -1,10 +1,10 @@
 # Novel low-power pipelined DCT processor for real-time IoT applications
 
-[![ci](https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/actions/workflows/ci.yml)
+[![ci](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT/actions/workflows/ci.yml)
 [![paper](https://img.shields.io/badge/doi-10.1007%2Fs11554--023--01304--9-blue)](https://doi.org/10.1007/s11554-023-01304-9)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/blob/main/notebooks/quick_tour.ipynb)
-[![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292f?logo=github)](https://codespaces.new/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VKHS/Low-power-pipelined-DCT-processor-IoT/blob/main/notebooks/quick_tour.ipynb)
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292f?logo=github)](https://codespaces.new/VKHS/Low-power-pipelined-DCT-processor-IoT)
 
 **A discrete cosine transform in hardware from adders and shifts only: one sample in and one
 coefficient out in every clock, 227 LUTs, no DSP block, 284 MHz on an Artix-7.** Synthesizable
@@ -13,6 +13,12 @@ the same words bit for bit. It builds on the processor of
 [the paper of the same name](https://doi.org/10.1007/s11554-023-01304-9) by A. Khalili Sadaghiani and
 B. Forouzandeh (*Journal of Real-Time Image Processing*, 2023).
 
+![The pipeline as clockwork: three wheels bring every word back to its partner, one adder pair per stage, one rotation unit, one coefficient per clock](animations/06_clockwork.gif)
+
+The processor of the paper as clockwork. Every wheel is a delay line with one seat per register, every disc a word, every square a coefficient.
+**[The method in motion](#the-method-in-motion)** takes it apart. Transforms of 16, 32, 64 and 128 points:
+[extended repository](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT-Extended).
+
 ![An 8-point DCT, clock by clock: samples enter on the left, meet in one adder pair per stage, turn in one rotation unit and leave as coefficients](animations/01_pipeline.svg)
 
 Three frames of eight pixels inside the processor. Each card is a word in a register: its bars show how the eight samples enter
@@ -20,9 +26,35 @@ it, its number is its value. After the last stage the bars are the cosines of th
 [Follow one frame through every register](docs/clock_by_clock.md), or send your own samples through it on the
 [results page](#quick-start). All animations as SVG, MP4 and GIF: [`animations/`](animations/README.md).
 
-[Quick start](#quick-start) · [Use it in your design](examples/README.md) · [Clock by clock](docs/clock_by_clock.md) ·
-[On the FPGA](#on-the-fpga) · [Demos](demo/README.md) · [Architecture](#architecture) · [Evaluation](docs/evaluation.md) ·
-[All chapters](docs/README.md) · [Paper](#citation) · [Contribute](CONTRIBUTING.md)
+[The method in motion](#the-method-in-motion) · [Quick start](#quick-start) · [Use it in your design](examples/README.md) ·
+[Clock by clock](docs/clock_by_clock.md) · [On the FPGA](#on-the-fpga) · [Demos](demo/README.md) · [Architecture](#architecture) ·
+[Evaluation](docs/evaluation.md) · [All chapters](docs/README.md) · [Paper](#citation) · [Publications](#publications) · [Contribute](CONTRIBUTING.md)
+
+## The method in motion
+
+Every word in these films comes from the bit-accurate and cycle-accurate models of this repository.
+
+**From Loeffler's graph to the pipeline.** Eight wires become one, ten adder pairs three, three rotation units one.
+
+![Loeffler's flow graph turns into the pipeline of the paper: the rotations move to the end, become one unit, and the graph folds into three wheels on one wire](animations/05_graph_to_pipeline.gif)
+
+**One adder pair, four seats.** The sum leaves at once. The difference takes the seat that has just become free.
+
+![Stage 2 in slow motion: a wheel with four seats and one adder pair; the seats are never empty](animations/07_one_adder_pair.gif)
+
+**One unit, three rotations, no multiplier.** Shifted copies of the vector, some along it, some across it.
+
+![A rotation as a chain of shifted copies of the vector, for the three Gaussian integers of Table 1](animations/08_one_rotation_unit.gif)
+
+**Safe scaling.** One bit leaves, one place is free, so eight bits stay enough.
+
+![Three sums on the way to X0 in words of eight bits: every halving frees one place for the next sum](animations/09_safe_scaling.gif)
+
+**What the coefficients are good for.** Ten of 64 numbers carry the picture.
+
+![An 8 by 8 block and a photograph, built up from the coefficients of the processor in zig-zag order](animations/10_ten_of_64.gif)
+
+As MP4 for your slides, with sources and chapters: [`animations/`](animations/README.md).
 
 ## Why this core
 
@@ -61,11 +93,11 @@ an SSIM of 0.999.
 
 ## Quick start
 
-In the browser: [open the notebook in Colab](https://colab.research.google.com/github/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/blob/main/notebooks/quick_tour.ipynb)
+In the browser: [open the notebook in Colab](https://colab.research.google.com/github/VKHS/Low-power-pipelined-DCT-processor-IoT/blob/main/notebooks/quick_tour.ipynb)
 (a photograph, a JPEG file and the Verilog simulation, about a minute). On your machine:
 
 ```bash
-git clone https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications.git pdct
+git clone https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT.git pdct
 cd pdct
 pip install -e "python[test,figures]"
 
@@ -191,7 +223,8 @@ first coefficient, then one per clock. At 252 MHz (606 LUTs with the memory, W =
 
 `python/pdct/core16.py`, `matlab/pdct16_fixed.m` and the HLS top `pdct16_top` compute the even half with the 8-point pipeline on
 s(n)/2 and the odd half as a DCT-IV by a folded FFT, with four rotations in the unit of stage 4 and the three 8-point rotations in
-the unit of stage 5. There is no 16-point RTL in this repository.
+the unit of stage 5. There is no 16-point RTL in this repository; the
+[extended repository](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT-Extended) has it, for 16, 32, 64 and 128 points.
 
 </details>
 
@@ -390,7 +423,7 @@ matlab/           bit-accurate MATLAB / Octave functions and run_tests
 vectors/          golden vectors and manifest
 models/           ONNX graphs and HDF5 files of every processor
 artifact/         results page (index.html), its sources, data and self-check
-animations/       the processor at work: four animations as SVG, MP4 and GIF, with an index
+animations/       the processor at work: ten animations as SVG, MP4 and GIF, with an index
 figures/          the still figures, with an index
 docs/             the chapters, with an index: clock by clock, implementation, FPGA, evaluation, results, model files
 scripts/          builders, runners, smoke test, Vivado flow
@@ -415,6 +448,47 @@ ten-minute test on a board to an inverse DCT. If the core or its models are usef
 }
 ```
 
+## Publications
+
+The processor of this repository:
+
+1. A. Khalili Sadaghiani, B. Forouzandeh. **Novel low-power pipelined DCT processor for real-time IoT applications.** *Journal of Real-Time
+   Image Processing* 20, 49 (2023). [doi:10.1007/s11554-023-01304-9](https://doi.org/10.1007/s11554-023-01304-9) ·
+   code: this repository, [16 to 128 points](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT-Extended)
+
+Two more DCT processors:
+
+2. A. Khalili Sadaghiani, B. Forouzandeh. **Low-power hardware-efficient memory-based DCT processor.** *Journal of Real-Time Image Processing*
+   19, 1105–1121 (2022). [doi:10.1007/s11554-022-01243-x](https://doi.org/10.1007/s11554-022-01243-x) ·
+   [code](https://github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processor)
+3. A. Khalili Sadaghiani, M. Ghanbari. **An optimized hardware design for high speed 2D-DCT processor based on modified Loeffler architecture.**
+   *27th Iranian Conference on Electrical Engineering (ICEE)*, 1476–1480 (2019).
+   [doi:10.1109/IranianCEE.2019.8786608](https://doi.org/10.1109/IranianCEE.2019.8786608) ·
+   [code](https://github.com/VKHS/2D-DCT-modified-Loeffler-architecture)
+
+FFT processors and spectral estimators:
+
+4. A. Khalili Sadaghiani, B. Forouzandeh. **High-performance power spectral/bispectral estimator for biomedical signal processing applications
+   using novel memory-based FFT processor.** *Integration, the VLSI Journal* 99, 102241 (2024).
+   [doi:10.1016/j.vlsi.2024.102241](https://doi.org/10.1016/j.vlsi.2024.102241) ·
+   [code](https://github.com/VKHS/Power-Spectral-Bispectral-Estimator-Biomedical-Signal)
+5. A. Khalili Sadaghiani, S. Sheikhaei, B. Forouzandeh. **Low complexity multiplierless Welch estimator based on memory-based FFT.** *Journal of
+   Circuits, Systems and Computers* 31(15), 2220003 (2022). [doi:10.1142/S0218126622200031](https://doi.org/10.1142/S0218126622200031) ·
+   [code](https://github.com/VKHS/Low-complexity-multiplierless-Welch-estimator-based-on-memory-based-FFT)
+6. A. Khalili Sadaghiani, S. Sheikhaei. **Hardware-efficient Bartlett spectral density estimator based on optimized R2²FFT processor using CCSSI
+   method.** *Journal of Circuits, Systems and Computers* 30(2), 2150023 (2021).
+   [doi:10.1142/S0218126621500237](https://doi.org/10.1142/S0218126621500237)
+7. A. Khalili Sadaghiani, S. Sheikhaei. **Hardware implementation of high speed Bartlett spectral density estimator based on R4MDC FFT.** *27th
+   Iranian Conference on Electrical Engineering (ICEE)*, 1518–1522 (2019).
+   [doi:10.1109/IranianCEE.2019.8786645](https://doi.org/10.1109/IranianCEE.2019.8786645) ·
+   [code](https://github.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT)
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The animations and figures are under [CC BY 4.0](animations/LICENSE.md): use them wherever you like and cite the paper as their source. If the code
+or the models help your work, please cite the paper as well.
+
+© 2023–2026 **Abdolvahab Khalili Sadaghiani** ([ORCID 0000-0003-4870-2768](https://orcid.org/0000-0003-4870-2768)), Department of Electrical
+Engineering, Linköping University, the only author of this repository.

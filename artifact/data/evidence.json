@@ -10,9 +10,9 @@
    "year": 2023,
    "doi": "10.1007/s11554-023-01304-9"
   },
-  "repository": "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications",
+  "repository": "https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT",
   "source": {
-   "sha256": "f80e3ca4a644335daff285d065068c380a8d14a4b10bd7a9fc3684fdee9e5a83",
+   "sha256": "6300ce1648a9ee3d4d7bfb50eff01c58fa153ad132fcfc33b736b4adef6c6e80",
    "n_files": 57
   },
   "environment": {
@@ -2953,9 +2953,9 @@
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "sta": "3.2.0",
+   "nextpnr-himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de) with experiments/fpga/nextpnr_carry_bypass.patch",
    "nextpnr-ice40": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.6-3build5)",
-   "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.6-3build5)",
-   "nextpnr-himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de) with experiments/fpga/nextpnr_carry_bypass.patch"
+   "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.6-3build5)"
   },
   "synthesis": [
    {

@@ -1,13 +1,13 @@
 # Contributing
 
 Questions, corrections, measurements and code are welcome. Open an
-[issue](https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/issues) to
+[issue](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT/issues) to
 ask or to announce something larger; small fixes can go straight into a pull request.
 
 ## Set up
 
 ```bash
-git clone https://github.com/<you>/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications.git pdct
+git clone https://github.com/<you>/Low-power-pipelined-DCT-processor-IoT.git pdct
 cd pdct
 pip install -e "python[test,figures,models]"
 sudo apt install iverilog verilator yosys        # optional; checks without their tool are skipped

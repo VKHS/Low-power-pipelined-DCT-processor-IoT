@@ -83,6 +83,8 @@ No multiplier takes part: the constants are sums of a few powers of two. With th
 
 ## 5. How busy the units are
 
+![The pipeline as clockwork: every wheel has one seat per register](../animations/06_clockwork.gif)
+
 | unit | busy | in clocks t mod 8 |
 |---|---|---|
 | adder pair of stage 1 | 4 of 8 clocks | 2, 4, 6, 7 |

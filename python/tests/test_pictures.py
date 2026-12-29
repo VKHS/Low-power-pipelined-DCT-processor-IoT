@@ -19,9 +19,9 @@ DRAWINGS = ["animations/01_pipeline.svg", "animations/02_block_8x8.svg", "animat
 # ------------------------------------------------------------------------------------ order
 def test_every_animation_has_its_files_and_nothing_else_lies_there():
     import make_animations as m
-    want = {"README.md", "films.json"} | {f"{n}.{e}" for n, *_ in m.INDEX for e in ("mp4", "gif")} | {f"{n}.svg" for n, *_ in m.INDEX[:3]}
+    want = {"README.md", "LICENSE.md", "films.json"} | {f"{n}.{e}" for n, *_ in m.INDEX for e in ("mp4", "gif")} | {f"{n}.svg" for n, *_ in m.INDEX[:3]}
     assert {p.name for p in (ROOT / "animations").iterdir()} == want
-    assert [n[:3] for n, *_ in m.INDEX] == ["01_", "02_", "03_", "04_"]
+    assert [n[:3] for n, *_ in m.INDEX] == [f"{i:02d}_" for i in range(1, 11)]
 
 
 def test_every_figure_is_in_the_index():
@@ -48,6 +48,20 @@ def test_drawings_are_up_to_date_and_the_films_show_them(which):
     assert p.read_text(encoding="utf-8") == scene.animated(), "run: python3 scripts/make_animations.py"
     film = json.loads((ROOT / "animations" / "films.json").read_text())[name]
     assert film == {"seconds": round(scene.dur), "drawing_sha256": m.digest(p)}, "run: python3 scripts/make_animations.py --film"
+
+
+@pytest.mark.parametrize("which", ["graph", "clockwork", "wheel", "rotor", "bits", "zones"])
+def test_films_of_the_method_show_the_present_scenes(which):
+    import make_animations as m
+    name = m.CINEMA[which][0]
+    film = json.loads((ROOT / "animations" / "films.json").read_text())[name]
+    assert film["source_sha256"] == m.cinema_digest(which), f"run: python3 scripts/make_animations.py --film {which}"
+    image = pytest.importorskip("PIL.Image")
+    with image.open(ROOT / "animations" / f"{name}.gif") as im:
+        assert im.size[0] == 1200 and im.info["loop"] == 0                                    # wide enough for its text, and it never stops
+        first = im.convert("L")
+    page = first.crop((0, round(.14 * first.height), first.width, first.height)).histogram()                  # below the title
+    assert sum(page[:225]) > .02 * sum(page)                                                  # it begins at a full picture, not at an empty page
 
 
 @pytest.mark.parametrize("name", DRAWINGS)

@@ -1,5 +1,17 @@
 # Changes
 
+## 2.2.0 (2026-12-29)
+
+**The method in motion**
+
+* `animations/05` to `10`: six films that explain the method of the paper with moving parts instead of text: from Loeffler's graph to the pipeline, the
+  pipeline as clockwork, one adder pair with its wheel, the rotation unit, safe scaling bit by bit, and a photograph built up from its coefficients.
+  GIF for web pages, MP4 for slides.
+* `scripts/cinema/`: the scenes. They take every word from the models and check what they draw: both flow graphs against the DCT, the
+  wheels against the registers, the sums against the bit-accurate model.
+* `README.md`: the films, and a list of publications.
+* Animations and figures are under CC BY 4.0, which asks for credit to the paper (`animations/LICENSE.md`). The code stays under the MIT license.
+
 ## 2.1.0 (2026-12-26)
 
 **The processor at work, clock by clock**

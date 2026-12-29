@@ -59,7 +59,7 @@ figures:                  ## the still figures from the models, the build record
 animations:               ## animations/*.svg: the pipeline, an 8 x 8 block and the Artix-7, clock by clock
 	$(PY) scripts/make_animations.py
 
-films:                    ## the same as MP4 and GIF (rsvg-convert, ffmpeg; about ten minutes)
+films:                    ## the same as MP4 and GIF, and the films of the method (rsvg-convert, ffmpeg, gifsicle, skia-python; about 20 minutes)
 	$(PY) scripts/make_animations.py --film
 
 hero:                     ## animations/04_photograph (Verilator) and the preview card figures/social_preview.png

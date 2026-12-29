@@ -1,14 +1,14 @@
 cff-version: 1.2.0
-message: "If you use this processor or code, please cite the article below."
+message: "If you use this processor, its code, an animation or a figure, please cite the article below."
 title: "Novel low-power pipelined DCT processor for real-time IoT applications: models, RTL, HLS and experiments"
 authors:
   - family-names: "Khalili Sadaghiani"
     given-names: "Abdolvahab"
     orcid: "https://orcid.org/0000-0003-4870-2768"
-repository-code: "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications"
+repository-code: "https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT"
 license: MIT
-version: 2.1.0
-date-released: "2026-12-26"
+version: 2.2.0
+date-released: "2026-12-29"
 keywords:
   - discrete cosine transform
   - FPGA

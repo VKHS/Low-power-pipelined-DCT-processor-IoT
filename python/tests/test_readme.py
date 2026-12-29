@@ -105,7 +105,7 @@ def test_fpga_statements():
 
 DOCS = ["README.md", "examples/README.md", "experiments/README.md", "demo/README.md", "CONTRIBUTING.md", "rtl/README.md", "examples/icebreaker/README.md",
         "examples/arty_a7/README.md", "docs/README.md", "docs/implementation.md", "docs/evaluation.md", "docs/fpga.md", "docs/clock_by_clock.md",
-        "animations/README.md", "figures/README.md"]
+        "animations/README.md", "animations/LICENSE.md", "figures/README.md"]
 
 
 @pytest.mark.parametrize("doc", DOCS)

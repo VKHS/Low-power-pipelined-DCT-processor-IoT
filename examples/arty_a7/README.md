@@ -19,7 +19,7 @@ make netsim     # the same test on the netlist of Artix-7 cells
 
 `make netsim` runs the netlist of LUTs, carry chains and flip-flops at the real clock and baud rate and
 reads the line above from the serial output. The design has not been on a physical board yet: if you load
-it, please [tell us what the LED said](https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications/issues/new?template=board.yml).
+it, please [tell us what the LED said](https://github.com/VKHS/Low-power-pipelined-DCT-processor-IoT/issues/new?template=board.yml).
 How to build nextpnr for the Artix-7: [`experiments/README.md`](../../experiments/README.md#tools).
 
 For the Arty A7-100T: `vivado -mode batch -source build.tcl -tclargs xc7a100tcsg324-1`. Another Artix-7 board
